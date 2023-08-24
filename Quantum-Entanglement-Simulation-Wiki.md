@@ -41,3 +41,22 @@ system = quantum_entanglement_simulation.create_system(1) # Create a quantum sys
 system.superpose(0) # Put the qubit into a superposition of 0 and 1
 result = system.measure(0) # Measure the qubit
 print(result) # Print the result
+```
+
+### Example 2: Quantum Teleportation
+
+The following code simulates a quantum teleportation protocol, where two qubits are entangled, and then one of them is used to transmit the state of another qubit:
+
+```python
+import quantum_entanglement_simulation
+
+system = quantum_entanglement_simulation.create_system(3) # Create a quantum system with three qubits
+system.entangle(0, 1) # Entangle the first and second qubits
+system.superpose(2) # Put the third qubit into a superposition of 0 and 1
+system.measure(2) # Measure the third qubit
+system.measure(0) # Measure the first qubit
+result = system.measure(1) # Measure the second qubit
+print(result) # Print the result
+```
+
+The output will be the same as the measurement of the third qubit. This shows how entanglement can be used to transfer information between two distant qubits.
