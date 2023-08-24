@@ -60,3 +60,56 @@ print(result) # Print the result
 ```
 
 The output will be the same as the measurement of the third qubit. This shows how entanglement can be used to transfer information between two distant qubits.
+
+
+Sure, here are some more examples of how to use the QES to simulate quantum entanglement and superposition:
+
+### Example 3: Quantum Cryptography
+
+The following code simulates a quantum cryptography protocol, where two parties use entangled qubits to generate and share a secret key:
+
+```python
+import quantum_entanglement_simulation
+
+system = quantum_entanglement_simulation.create_system(4) # Create a quantum system with four qubits
+system.entangle(0, 1) # Entangle the first and second qubits for Alice
+system.entangle(2, 3) # Entangle the third and fourth qubits for Bob
+system.measure(0) # Alice measures her first qubit and sends the result to Bob
+system.measure(2) # Bob measures his third qubit and compares it with Alice's result
+if system.measure(0) == system.measure(2): # If they match, they use the second qubit as part of the key
+    key = system.measure(1) + system.measure(3) # They measure their second qubits and concatenate the results
+else: # If they don't match, they discard the qubits and try again
+    key = None
+print(key) # Print the key
+```
+
+The output will be either 00, 01, 10, or 11, depending on the measurement outcomes. This shows how entanglement can be used to create and share a secure key between two parties.
+
+### Example 4: Quantum Logic Gate
+
+The following code simulates a quantum logic gate, where two qubits are used to perform a logical operation:
+
+```python
+import quantum_entanglement_simulation
+
+system = quantum_entanglement_simulation.create_system(2) # Create a quantum system with two qubits
+system.superpose(0) # Put the first qubit into a superposition of 0 and 1
+system.superpose(1) # Put the second qubit into a superposition of 0 and 1
+system.apply_gate("CNOT", 0, 1) # Apply a CNOT gate to the qubits, using the first qubit as the control and the second qubit as the target
+result = system.measure_all() # Measure both qubits
+print(result) # Print the result
+```
+
+The output will be either 00 or 11, with equal probability. This shows how superposition and entanglement can be used to implement quantum logic gates that can perform complex operations on multiple qubits.
+
+
+
+### Source: Conversation with Bing, 8/23/2023
+
+(1) IBM researchers give quantum simulation technology a boost | IBM .... https://research.ibm.com/blog/quantum-entanglement-forging.
+
+(2) Quantum Entanglement Simulation Inspired by Tensor Network. https://link.springer.com/chapter/10.1007/978-3-030-34489-4_6.
+
+(3) Understanding quantum computing - Azure Quantum | Microsoft Learn. https://learn.microsoft.com/en-us/azure/quantum/overview-understanding-quantum-computing.
+
+(4) What is quantum entanglement? | Space. https://www.space.com/31933-quantum-entanglement-action-at-a-distance.html.
